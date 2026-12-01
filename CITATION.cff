@@ -3,6 +3,14 @@ message: "If you use this formal Lean 4 proof and verification suite, please cit
 title: "Global Attractivity for Periodic Stocking in Discrete-Time Contest Competition Models: Complete Lean 4 Proof of AlSharawi–Amleh Conjecture 3.6 (HLTH-20022)"
 version: 1.0.0
 date-released: 2026-12-01
+doi: 10.5281/zenodo.24722316
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24722316
+    description: "Version 1.0.0 Zenodo DOI"
+  - type: doi
+    value: 10.5281/zenodo.24722315
+    description: "Zenodo Concept DOI (all versions)"
 license: MIT
 repository-code: "https://github.com/sntntHb/hlth-20022-conjecture36-lean4"
 url: "https://github.com/sntntHb/hlth-20022-conjecture36-lean4"

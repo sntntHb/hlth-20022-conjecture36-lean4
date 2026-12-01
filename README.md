@@ -1,6 +1,8 @@
 # Global Attractivity for Periodic Stocking in Discrete-Time Contest Competition Models (`HLTH-20022` / Conjecture 3.6)
 
 [![Verify Lean 4 Proof & Numerical Suite](https://github.com/sntntHb/hlth-20022-conjecture36-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/hlth-20022-conjecture36-lean4/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24722316.svg)](https://doi.org/10.5281/zenodo.24722316)
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24722315.svg)](https://doi.org/10.5281/zenodo.24722315)
 
 Machine-verified **Lean 4.36.0** core formalization (zero external imports, zero `sorry`, zero `admit`, zero custom `axiom`, zero `native_decide`; 405 declarations audited strictly under `propext`, `Classical.choice`, `Quot.sound`) and pure-stdlib 80-digit `Decimal` + exact `Fraction` verifier completely resolving **Conjecture 3.6** in:
 
@@ -51,3 +53,6 @@ python3 verify_conjecture36.py
 ```
 
 - **Unsolved Science Submission:** [Okidoki9903/unsolved-science#3469](https://github.com/Okidoki9903/unsolved-science/pull/3469) (`HLTH-20022`)
+- **Zenodo Archive (`v1.0.0`):** [`10.5281/zenodo.24722316`](https://doi.org/10.5281/zenodo.24722316) ([Record](https://zenodo.org/records/24722316))
+- **Zenodo Concept DOI (all versions):** [`10.5281/zenodo.24722315`](https://doi.org/10.5281/zenodo.24722315)
+- **GitHub Release:** [`v1.0.0`](https://github.com/sntntHb/hlth-20022-conjecture36-lean4/releases/tag/v1.0.0)
