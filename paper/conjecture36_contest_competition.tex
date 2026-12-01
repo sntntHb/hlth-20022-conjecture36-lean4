@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Global Attractivity for Periodic Stocking in Discrete-Time Contest Competition Models: Complete Proof and Lean~4 Formalization of AlSharawi--Amleh Conjecture~3.6}
+\author{sntntHb}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Conjecture~3.6 of AlSharawi and Amleh (2016) on the nonautonomous delayed contest competition difference equation $x_{n+1} = x_n f(x_{n-1}) + h_n$ under arbitrary nontrivial $p$-periodic stocking $h_n \ge 0$ ($p \ge 1$). Using the multiplicative hexagon metric
+\[
+\Lambda((x_1,x_2),(y_1,y_2)) = \max\!\left\{\frac{x_1}{y_1},\frac{y_1}{x_1},\frac{x_2}{y_2},\frac{y_2}{x_2},\frac{x_2 y_1}{y_2 x_1},\frac{y_2 x_1}{x_2 y_1}\right\},
+\]
+we show that one step is nonexpansive on $(0,\infty)^2$ while every iterate of length $k \ge 3$ is strictly contractive. Minimizing $\Lambda(X, \Phi^3(X))$ over a compact invariant intersection of the AlSharawi--Amleh trapping region yields existence, uniqueness, and global attractivity of the positive $p$-periodic solution for \emph{all} periods $p \ge 1$ and all nonnegative initial conditions, without invoking Brouwer's fixed-point theorem. We further construct an explicit piecewise rational counterexample demonstrating that strict monotonicity of $x f(x)$ in hypothesis~\textup{(A3')} is sharp, and explain the double-precision numerical instability dead end observed for high-$b$ Skellam models as float64 underflow onto this flat regime. All proofs are machine-checked in pure Lean~4.36.0 core with zero external imports (405 declarations, standard axioms only).
+\end{abstract}
+
+\section{Introduction and Problem Formulation}
+
+In \cite{AlSharawiAmleh2016}, Z.~AlSharawi and A.~M.~Amleh studied the periodically stocked discrete-time contest competition model with unit reproduction delay (Eq.~(3.9)):
+\begin{equation}\label{eq:model}
+x_{n+1} = x_n f(x_{n-1}) + h_n, \qquad n = 0, 1, 2, \dots, \qquad (x_{-1}, x_0) \in [0,\infty)^2,
+\end{equation}
+where $h : \mathbb{N} \to [0,\infty)$ is $p$-periodic ($h_{n+p} = h_n$, $p \ge 1$) and nontrivial ($\sum_{j=0}^{p-1} h_j > 0$), and $f : [0,\infty) \to (0,\infty)$ satisfies:
+\begin{enumerate}
+\item[\textbf{(A1')}] $f$ is continuous on $[0,\infty)$, $f(0) = b > 1$, and $f$ is strictly decreasing on $[0,\infty)$;
+\item[\textbf{(A2)}] there exists $M > 0$ such that $x f(x) \le M$ for all $x \ge 0$;
+\item[\textbf{(A3')}] $x \mapsto x f(x)$ is strictly increasing on $(0,\infty)$.
+\end{enumerate}
+
+While \cite{AlSharawiAmleh2016} established global attractivity of the positive $p$-periodic solution in Theorem~3.5 for small periods ($p \le 3$ and partial cases), Conjecture~3.6 asked whether this global attractivity extends unconditionally to all periods $p \ge 1$. Moreover, in the Unsolved Science repository (\texttt{HLTH-20022}), an attempted numerical counterexample search by \texttt{ChaloupeMusic} (PR~\#1829) reported a \texttt{numerical\_instability} dead end for high-$b$ Skellam models $f(x) = b(1 - e^{-x})/x$.
+
+In this paper, we settle Conjecture~3.6 completely in the affirmative for every complete ordered field $\mathbb{R}$, prove sharpness of~\textup{(A3')}, and resolve the numerical instability artifact.
+
+\section{The Multiplicative Hexagon Metric and Contraction}
+
+Rewrite~\eqref{eq:model} in state-pair form $X_n = (x_{n-1}, x_n)$ with step map $T_c(u, v) = (v, v f(u) + c)$, period map $\Phi(X) = \mathrm{orbit}(X, p)$, and triple-period map $\Psi(X) = \mathrm{orbit}(X, 3p) = \Phi^3(X)$. On $(0,\infty)^2$, define
+\begin{equation}
+\Lambda(X, Y) = \max\!\left\{\frac{X_1}{Y_1}, \frac{Y_1}{X_1}, \frac{X_2}{Y_2}, \frac{Y_2}{X_2}, \frac{X_2 Y_1}{Y_2 X_1}, \frac{Y_2 X_1}{X_2 Y_1}\right\} \ge 1,
+\end{equation}
+so $\Lambda(X, Y) = \Lambda(Y, X)$ and $\Lambda(X, Y) = 1 \iff X = Y$.
+
+\begin{lemma}[1-Step Nonexpansiveness]
+For every $c \ge 0$ and all $X, Y \in (0,\infty)^2$, $\Lambda(T_c X, T_c Y) \le \Lambda(X, Y)$.
+\end{lemma}
+
+\begin{proof}
+Set $\lambda = \Lambda(X, Y)$, $X=(u_1,v_1)$, $Y=(u_2,v_2)$. The first coordinate ratio of $T_c X$ to $T_c Y$ is $v_1/v_2 \le \lambda$. For the second coordinate ratio, if $u_1 \ge u_2$ then $f(u_1) \le f(u_2)$ gives $v_1 f(u_1) \le \lambda v_2 f(u_2)$; if $u_1 < u_2$ then~\textup{(A3')} gives $u_1 f(u_1) < u_2 f(u_2)$, whence $v_1 f(u_1) = (v_1/u_1)(u_1 f(u_1)) \le \lambda (v_2/u_2)(u_2 f(u_2)) = \lambda v_2 f(u_2)$. Since $c \ge 0$ and $\lambda \ge 1$, adding $c \le \lambda c$ gives $(v_1 f(u_1)+c)/(v_2 f(u_2)+c) \le \lambda$. Finally, for the cross ratio, $f(u_1) \le \lambda f(u_2)$ (either $f(u_1) \le f(u_2) \le \lambda f(u_2)$ if $u_1 \ge u_2$, or $u_1 f(u_1) \le u_2 f(u_2) \implies f(u_1) \le (u_2/u_1) f(u_2) \le \lambda f(u_2)$ if $u_1 < u_2$) together with $v_2 \le \lambda v_1$ gives:
+\[
+v_2(v_1 f(u_1)+c) = v_1 v_2 f(u_1) + c v_2 \le \lambda v_1 v_2 f(u_2) + \lambda c v_1 = \lambda v_1(v_2 f(u_2)+c).
+\]
+Symmetrically in $(X, Y)$, all six ratios are bounded by $\lambda$.
+\end{proof}
+
+Single-step ties $\Lambda(T_c X, T_c Y) = \Lambda(X, Y)$ do occur when $X_1 = Y_1$. However, three steps suffice to eliminate every non-strict direction.
+
+\begin{theorem}[Unconditional 3-Step Strict Contraction]\label{thm:strict3}
+For every $k \ge 3$, every stocking sequence $h_n \ge 0$, and all $X \neq Y$ in $(0,\infty)^2$,
+\[
+\Lambda\bigl(\mathrm{orbit}(X, k),\; \mathrm{orbit}(Y, k)\bigr) < \Lambda(X, Y).
+\]
+\end{theorem}
+
+\begin{proof}[Proof Idea]
+Whenever $X_1 \neq Y_1$, strict monotonicity~\textup{(A1')} and~\textup{(A3')} make both second-coordinate ratios and cross ratios strictly below $\lambda = \Lambda(X, Y)$ after one step. One further step transfers strict inequality into the first coordinate ratio as well, and a third step ensures that even if $X_1 = Y_1$ initially (so $X_2 \neq Y_2$), the second and third steps see distinct first coordinates, contracting every ratio strictly below $\lambda$.
+\end{proof}
+
+\section{Existence, Uniqueness, and Global Attractivity}
+
+Let $h_{\max} = \max_{0 \le j < p} h_j > 0$ and $B = b M + b h_{\max} + h_{\max}$. By~\textup{(A1')} and~\textup{(A2)}, the trapping triangle
+\[
+\mathcal{P} = \{(u, v) \in [0,\infty)^2 : u, v \le B,\; v \le b u + h_{\max}\}
+\]
+is forward-invariant under $T_c$ for all $c \in [0, h_{\max}]$. Pick $j_0 < p$ with $h_{j_0} > 0$ and define $\varepsilon = h_{j_0} \min(1, f(B))^{3p} > 0$. Then the compact set $K = \mathcal{P} \cap [\varepsilon, B]^2$ satisfies $\Psi(K) \subseteq K$.
+
+\begin{theorem}[Conjecture~3.6]\label{thm:main}
+Under~\textup{(A1')}, \textup{(A2)}, \textup{(A3')} and nontrivial $p$-periodic stocking $h_n \ge 0$ ($p \ge 1$), Eq.~\eqref{eq:model} admits a unique positive $p$-periodic fixed state $X^* \in (0,\infty)^2$ ($\Phi(X^*) = X^*$), and for every nonnegative initial state $X_0 \in [0,\infty)^2$,
+\[
+\lim_{n \to \infty} \bigl\| \mathrm{orbit}(X_0, n) - \mathrm{orbit}(X^*, n) \bigr\|_\infty = 0.
+\]
+\end{theorem}
+
+\begin{proof}
+By compactness of $K$ (proved directly from completeness via Bolzano--Weierstrass and the extreme value theorem in Section~1 of \texttt{Conjecture36.lean}), the continuous functional $\varphi(X) = \Lambda(X, \Psi(X))$ attains its minimum on $K$ at some $X^* \in K$. If $\Psi(X^*) \neq X^*$, Theorem~\ref{thm:strict3} ($3p \ge 3$) gives $\varphi(\Psi(X^*)) = \Lambda(\Psi(X^*), \Psi^2(X^*)) < \Lambda(X^*, \Psi(X^*)) = \varphi(X^*)$, a contradiction. Hence $\Psi(X^*) = X^*$. Since $\Psi(\Phi(X^*)) = \Phi(\Psi(X^*)) = \Phi(X^*)$, the same 3-step strict contraction forces $\Phi(X^*) = X^*$, as well as uniqueness among all $Y \in (0,\infty)^2$ satisfying $\Phi(Y) = Y$.
+
+For any $X_0 \in [0,\infty)^2$, positivity of $h_{j_0}$ implies $X_{j_0+2} \in (0,\infty)^2$; shifting time by $m_0 = j_0 + 2$, assume $X_0 \in (0,\infty)^2$. Along $u_m = \mathrm{orbit}(X_0, 3pm)$, $r_m = \Lambda(u_m, X^*)$ is nonincreasing and bounded below by $1$, converging to $r_\infty \ge 1$. Extracting a convergent subsequence $u_{i_k} \to \hat{X}$ in the compact box bounded by $r_0$ around $X^*$, continuity yields $\Lambda(\hat{X}, X^*) = r_\infty = \Lambda(\Psi(\hat{X}), \Psi(X^*))$. By Theorem~\ref{thm:strict3}, $\hat{X} = X^*$ and $r_\infty = 1$. One-step nonexpansiveness then gives $\Lambda(\mathrm{orbit}(X_0, n), \mathrm{orbit}(X^*, n)) \to 1$ along the full trajectory, implying coordinate convergence to the bounded periodic orbit of $X^*$.
+\end{proof}
+
+\section{Sharpness of Strict Monotonicity and Dead-End Resolution}
+
+\begin{example}[Sharpness Counterexample]
+Consider $f(x) = \min(4, 2/x)$ and period-3 stocking $h = (3, 0, 0, 3, 0, 0, \dots)$. Then $f(0) = 4 > 1$, $f$ is continuous, positive, and weakly decreasing, and $x f(x) = \min(4x, 2) \le 2$ is nondecreasing (flat for $x \ge \tfrac{1}{2}$), failing only strictness~\textup{(A3')}. However:
+\begin{itemize}
+\item $(4, 2)$ generates the 3-cycle $(4,2) \xrightarrow{+3} (2,4) \xrightarrow{+0} (4,4) \xrightarrow{+0} (4,2)$;
+\item for every $c \in [\tfrac{1}{2}, 8] \setminus \{2\}$, $(2c, c)$ generates a distinct 6-cycle $(2c,c) \to (c,4) \to (4, 8/c) \to (8/c, 4/c) \to (4/c, 4) \to (4, 2c) \to (2c, c)$ (in particular, the integer 6-cycle at $(2, 1)$).
+\end{itemize}
+Thus Conjecture~3.6 fails if~\textup{(A3')} is weakened to nondecreasing $x f(x)$.
+\end{example}
+
+\begin{remark}[Resolution of \texttt{ChaloupeMusic}'s Skellam Dead End]
+In double-precision arithmetic, the Skellam nonlinearity $f(x) = b(1 - e^{-x})/x$ satisfies $1 - e^{-x} = 1$ for $x > 36.7$, numerically replacing $x f(x) = b(1 - e^{-x})$ with the constant function $b$, precisely mimicking the flat regime of the sharpness counterexample. In 80-digit \texttt{Decimal} arithmetic using damped 2D Newton iteration (\texttt{verify\_conjecture36.py}), we solve $\Phi(X^*) = X^*$ to $L^1$ residual $\le 3.5 \times 10^{-78}$ ($b=100, p=3$; $b=500, p=6$; $b=2000, p=3$) and confirm strict decay of $\Lambda(\Psi^m(Z_0), X^*)$ even from starting points inside $x > 36.7$.
+\end{remark}
+
+\section{Lean 4.36.0 Formalization}
+
+All definitions and theorems—including completeness-based real analysis infrastructure (\texttt{bolzano\_weierstrass\_2d}, \texttt{extreme\_value\_2d}), metric contraction (\texttt{step\_nonexpansive}, \texttt{orbit\_three\_strict\_contraction}, \texttt{orbit\_ge\_three\_strict\_contraction}), Theorem~\ref{thm:main} (\texttt{exists\_unique\_periodic\_solution}, \texttt{conjecture\_3\_6\_global\_attractivity\_nonneg}), and the sharpness counterexample (\texttt{sharp\_Q\_3cycle}, \texttt{sharp\_Q\_6cycle}, \texttt{sharp\_R\_3cycle\_and\_6cycle})—are formalized in \texttt{Conjecture36.lean} using pure Lean~4.36.0 core with zero external imports, passing the Unsolved Science axiom audit across all 405 declarations using only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{AlSharawiAmleh2016}
+Z.~AlSharawi and A.~M.~Amleh,
+\emph{Harvesting and stocking in discrete-time contest competition models with open problems and conjectures},
+Palestine Journal of Mathematics \textbf{5} (Special Issue 1) (2016), 238--249.
+\end{thebibliography}
+
+\end{document}

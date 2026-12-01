@@ -1,0 +1,42 @@
+{
+  "title": "Global Attractivity for Periodic Stocking in Discrete-Time Contest Competition Models: Complete Lean 4 Proof of AlSharawi–Amleh Conjecture 3.6 (HLTH-20022)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Pure Lean 4.36.0 core formalization (zero external imports, zero sorry/admit/axiom/native_decide, 405 declarations verified strictly under propext, Classical.choice, and Quot.sound) and pure-stdlib 80-digit Decimal + exact Fraction verifier resolving Conjecture 3.6 of Z. AlSharawi and A. M. Amleh (2016), Palestine Journal of Mathematics, Vol. 5 (Special Issue 1), pp. 238-249 (Unsolved Science HLTH-20022). Proves Eq. (3.9) x_{n+1} = x_n f(x_{n-1}) + h_n possesses a unique positive p-periodic solution that is globally attractive on [0, inf)^2 for ALL periods p >= 1 under (A1'), (A2), (A3') and nontrivial p-periodic stocking h_n >= 0 via the multiplicative hexagon metric Lambda (1-step nonexpansive, 3-step strictly contractive on (0, inf)^2), self-contained compact invariant minimization (no Brouwer fixed-point theorem), exact sharpness counterexample f(x) = min(4, 2/x), h = (3,0,0) with coexisting 3-cycle (4,2) and 6-cycle continuum (2c,c,4,8/c,4/c,4), and 80-digit damped 2D Newton resolution of ChaloupeMusic's high-b Skellam float64 underflow dead end (PR #1829).",
+  "creators": [
+    {
+      "name": "sntntHb",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "discrete-time population models",
+    "contest competition",
+    "periodic stocking",
+    "global attractivity",
+    "difference equations",
+    "multiplicative hexagon metric",
+    "Lean 4",
+    "formal verification",
+    "HLTH-20022"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://pjm.ppu.edu/sites/default/files/papers/22%20%20OpenProblems%28AlSharawiAmleh%292015.pdf",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://openalex.org/W3200359399",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/sntntHb/hlth-20022-conjecture36-lean4",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}

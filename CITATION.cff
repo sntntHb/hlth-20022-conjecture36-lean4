@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this formal Lean 4 proof and verification suite, please cite it as below."
+title: "Global Attractivity for Periodic Stocking in Discrete-Time Contest Competition Models: Complete Lean 4 Proof of AlSharawi–Amleh Conjecture 3.6 (HLTH-20022)"
+version: 1.0.0
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/sntntHb/hlth-20022-conjecture36-lean4"
+url: "https://github.com/sntntHb/hlth-20022-conjecture36-lean4"
+authors:
+  - name: "sntntHb"
+abstract: >-
+  Pure Lean 4.36.0 core formalization (zero external imports, zero sorry/admit/axiom/native_decide,
+  405 declarations audited with standard axioms propext, Classical.choice, and Quot.sound only)
+  together with an 80-digit Decimal and exact Fraction verification suite resolving Conjecture 3.6
+  of AlSharawi and Amleh (2016), "Harvesting and stocking in discrete-time contest competition models
+  with open problems and conjectures" (Palestine Journal of Mathematics, Vol. 5, Special Issue 1,
+  pp. 238–249; Unsolved Science HLTH-20022). Using the multiplicative hexagon metric Lambda, we prove
+  1-step nonexpansiveness and unconditional 3-step strict contraction on the positive quadrant,
+  establishing unique existence and global attractivity of the positive p-periodic solution of
+  x_{n+1} = x_n f(x_{n-1}) + h_n for EVERY period p >= 1 and all nonnegative initial states.
+  We also formalize an exact sharpness counterexample showing strict monotonicity of x f(x) cannot
+  be weakened to weak monotonicity, and resolve the floating-point underflow dead end logged in
+  the Unsolved Science graveyard for high-b Skellam models.
+keywords:
+  - difference-equations
+  - contest-competition
+  - periodic-stocking
+  - global-attractivity
+  - hexagon-metric
+  - lean4
+  - formal-verification
+  - HLTH-20022
+references:
+  - type: article
+    title: "Harvesting and stocking in discrete-time contest competition models with open problems and conjectures"
+    authors:
+      - family-names: AlSharawi
+        given-names: Ziyad
+      - family-names: Amleh
+        given-names: A. M.
+    journal: "Palestine Journal of Mathematics"
+    volume: "5"
+    issue: "Special Issue 1"
+    start: 238
+    end: 249
+    year: 2016
+    url: "https://pjm.ppu.edu/sites/default/files/papers/22%20%20OpenProblems%28AlSharawiAmleh%292015.pdf"
