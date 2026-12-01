@@ -49,3 +49,5 @@ For Eq. (3.9), $`x_{n+1} = x_n f(x_{n-1}) + h_n`$ ($`n \ge 0`$, $`x_{-1}, x_0 \g
 lean Conjecture36.lean
 python3 verify_conjecture36.py
 ```
+
+- **Unsolved Science Submission:** [Okidoki9903/unsolved-science#3469](https://github.com/Okidoki9903/unsolved-science/pull/3469) (`HLTH-20022`)

@@ -37,6 +37,11 @@
       "identifier": "https://github.com/sntntHb/hlth-20022-conjecture36-lean4",
       "relation": "isSupplementedBy",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Okidoki9903/unsolved-science/pull/3469",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
     }
   ]
 }
